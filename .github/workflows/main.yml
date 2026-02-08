@@ -1,0 +1,27 @@
+name: Power BI CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy-powerbi:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Setup PowerShell
+        uses: actions/setup-powershell@v2
+
+      - name: Install Power BI CLI
+        run: |
+          npm install -g powerbi-cli
+
+      - name: Authenticate Power BI
+        run: |
+          powerbi login --service-principal \
+            --client-id ${{ secrets.PBI_CLIENT_ID }} \
+            --client-secret ${{ secrets.PBI_CLIENT_SECRET }} \
+            --tenant ${{ secrets.PBI_TENANT_ID }}
