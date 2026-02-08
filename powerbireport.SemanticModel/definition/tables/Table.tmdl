@@ -1,12 +1,12 @@
 table Table
 	lineageTag: 5677ccdf-6313-495a-b695-66352febb623
 
-	column 'customer id '
+	column 'customer id'
 		dataType: int64
 		formatString: 0
 		lineageTag: 11dbbc58-8ba3-4a8f-afae-4318b4939ad1
 		summarizeBy: sum
-		sourceColumn: "customer id "
+		sourceColumn: customer id
 
 		annotation SummarizationSetBy = Automatic
 
@@ -23,9 +23,10 @@ table Table
 		source =
 				let
 				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUSotTi0yVIrViVYygvKMwDxjKM8YzDOB8kzAPFMoz1QpNhYA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"customer id " = _t, name = _t]),
-				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"customer id ", Int64.Type}, {"name", type text}})
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"customer id ", Int64.Type}, {"name", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"customer id ", "customer id"}})
 				in
-				    #"Changed Type"
+				    #"Renamed Columns"
 
 	annotation PBI_ResultType = Table
 

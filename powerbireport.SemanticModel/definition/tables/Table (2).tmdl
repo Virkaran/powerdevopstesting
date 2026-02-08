@@ -1,0 +1,23 @@
+table 'Table (2)'
+	lineageTag: 434c98d0-8cc7-49dc-a47f-3747797c0345
+
+	column userid
+		dataType: int64
+		formatString: 0
+		lineageTag: ad034c84-f793-424c-8606-248ac53f4e0c
+		summarizeBy: sum
+		sourceColumn: userid
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Table (2)' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlKKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [userid = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"userid", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -8,11 +8,12 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["Table"]
+annotation PBI_QueryOrder = ["Table","Table (2)"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table Table
+ref table 'Table (2)'
 
 ref cultureInfo en-US
 
